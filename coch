@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+mapfile -t LETTERS <<"ART"
+█  █    ███    ███    █  █
+█ █    █   █   █      █  █
+██     █   █   █      ████
+█ █    █   █   █      █  █
+█  █    ███    ███    █  █
+ART
+clear
+trap "tput cnorm; clear; exit 0" INT TERM
+tput civis
+H=${#LETTERS[@]}
+GAP=1
+STEP=$(( H + GAP ))
+W=32
+ROWS=$(tput lines)
+COLS=$(tput cols)
+PAD=$(( (COLS - W) / 2 ))
+(( PAD < 0 )) && PAD=0
+offset=0
+while :; do
+  if read -rsn1 -t 0.08 key; then [[ "$key" == "q" || "$key" == "Q" ]] && break; fi
+  printf "\033[H\033[2J"
+  for ((r=0; r<ROWS; r++)); do
+    lr=$(( (r - offset) % STEP ))
+    (( lr < 0 )) && (( lr += STEP ))
+    (( lr >= H )) && continue
+    printf "\033[%d;%dH" $((r+1)) $((PAD+1))
+    printf "%s" "${LETTERS[$lr]}"
+  done
+  ((offset++))
+  sleep 0.08
+done
+tput cnorm
+clear
