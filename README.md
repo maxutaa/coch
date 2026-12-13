@@ -13,7 +13,11 @@ mkdir -p ~/.local/bin
 curl -o ~/.local/bin/coch https://raw.githubusercontent.com/maxutaa/coch/main/coch
 chmod +x ~/.local/bin/coch
 
+Если папки ~/.local/bin нет в PATH, добавь её:
+
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 source ~/.bashrc
 
  coch
+
+запуск^
